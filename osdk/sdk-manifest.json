@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cyber-drill-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCyberDrill",
+  "ontologySha256": "eefcfcf1ae46877c7e316cd217e48504747a8a4cfb2c11411dd9e5d8f234e699",
+  "ontologyMetadataSha256": "5cd1935f1252a5e87ebc4c8c5ea03fba439d9c93b36eea2aa853d0186dd67751",
+  "sdkTreeSha256": "58ea688dcfe106527844a9d706ec695bef15fe18b8425159019600554222834f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6df4b5f1722115eb5410cba970d6c7419854f4aeece3b8153e4bbad238dacd5f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c4ebc8510fccad9f9788c8a5c7dc14943f0010e0b12798993b25fe3bffababef"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f14d6f9867cd8c0327efd905b1152382ddefd66066d6c23a3598a576dcc7dc5a"
+    },
+    {
+      "path": "sdk/ontology/actions/completeTraineeSession.ts",
+      "sha256": "4ff3cd464993902cc1be229b5b4dde2f69d005091dbb24acf200a2f19f2d8fe5"
+    },
+    {
+      "path": "sdk/ontology/actions/createDrillScenario.ts",
+      "sha256": "0d0ea5f40f7613f3b8f9531a8c07e0be113e965fd855a92a98e188b9f457e683"
+    },
+    {
+      "path": "sdk/ontology/actions/recordComplianceAssessment.ts",
+      "sha256": "7af114ac914801528359584e623ca9c3b77531fc7b20cf174d96bd7132db3f53"
+    },
+    {
+      "path": "sdk/ontology/actions/scoreDecisionBranch.ts",
+      "sha256": "6f2b9e708de2e921a42c55b6f1173c2fa7f508fa642ebe60692ef55bb268b1d6"
+    },
+    {
+      "path": "sdk/ontology/actions/startTraineeSession.ts",
+      "sha256": "2dadb19d3fd1088436671e1ef232160fddb5518c37465d7ec57d1a64bccd24ed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "298c1ef06bba74de9706d0b3ada67dc5e3a900a1de2feec2eb555681549ef3c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9aa76c4183aed0c41a211265b764f05bba6379854b038f599c2f6ae4a522b670"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAssessment.ts",
+      "sha256": "078bf633548e75ace1078eb7084555fd3bb21722ab8708c24b6e6ff94084be2f"
+    },
+    {
+      "path": "sdk/ontology/objects/DecisionBranch.ts",
+      "sha256": "12ec5e8ec7304ff9980d74b6013c7dec84a462a83cf3316c7b8fe05d8e4d00aa"
+    },
+    {
+      "path": "sdk/ontology/objects/DecisionNode.ts",
+      "sha256": "410052a7b5b334f4a214cf1476470401be4cca768f9b36cf8050ff5de0ce1a04"
+    },
+    {
+      "path": "sdk/ontology/objects/DrillScenario.ts",
+      "sha256": "f19432b4d7ec4ac75ec8a0f0bb667b26802a6234fbbe05c10470738a3b38f343"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryFramework.ts",
+      "sha256": "cb816f0cf607ac8eec99551ef949d6a9140d037576f99e6f805a128caba7d16b"
+    },
+    {
+      "path": "sdk/ontology/objects/TraineeSession.ts",
+      "sha256": "2f7d0f7c5c0c7c5d5fe5c8e8019a0ac95d04a805b0b16e66c3853b6cfd962989"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
