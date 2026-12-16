@@ -17,6 +17,7 @@ import type {
 
 export namespace RegulatoryFramework {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,17 +25,26 @@ export namespace RegulatoryFramework {
     | 'frameworkCode'
     | 'frameworkName'
     | 'governanceStatus'
-    | 'isApplicable'
+    | 'isActive'
     | 'issuingBody'
+    | 'jurisdiction'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'version';
 
   export interface Links {
-    readonly branch: $SingleLinkAccessor<DecisionBranch>;
+    readonly sourceBranch: $SingleLinkAccessor<DecisionBranch>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +90,33 @@ export namespace RegulatoryFramework {
     /**
      *   property status: active
      *
-     *   display name: 'IsApplicable'
+     *   display name: 'IsActive'
      */
-    readonly isApplicable: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'IssuingBody'
      */
     readonly issuingBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Jurisdiction'
+     */
+    readonly jurisdiction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface RegulatoryFramework extends $ObjectTypeDefinition {
     strictProps: RegulatoryFramework.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegulatoryFramework';
-    description: 'An OT cybersecurity standard or guideline used to score decision quality (NIST CSF 2.0, IEC 62443-3-3, METI, IPA J-CSIP).';
+    description: 'An OT cybersecurity regulatory standard used to score decision branches.';
     displayName: 'Regulatory Framework';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface RegulatoryFramework extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      branch: $ObjectMetadata.Link<DecisionBranch, false>;
+      sourceBranch: $ObjectMetadata.Link<DecisionBranch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +237,33 @@ export interface RegulatoryFramework extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApplicable'
+       *   display name: 'IsActive'
        */
-      isApplicable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'IssuingBody'
        */
       issuingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Jurisdiction'
+       */
+      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

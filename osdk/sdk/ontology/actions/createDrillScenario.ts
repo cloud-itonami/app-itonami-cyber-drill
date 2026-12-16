@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createDrillScenario {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    difficultyLevel: {
+      displayName: 'DifficultyLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +59,41 @@ export namespace createDrillScenario {
       nullable: false;
       type: 'string';
     };
+    incidentType: {
+      displayName: 'IncidentType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     nodeCount: {
       displayName: 'NodeCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    scenarioId: {
-      displayName: 'ScenarioId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scenarioName: {
+      displayName: 'ScenarioName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    terminalCount: {
-      displayName: 'TerminalCount';
+    terminalOutcomeCount: {
+      displayName: 'TerminalOutcomeCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
-    };
-    title: {
-      displayName: 'Title';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,14 @@ export namespace createDrillScenario {
   };
 
   /**
-   * Author a new OT incident-response training scenario with branching nodes and terminal outcomes.
+   * Author a new OT cyber-incident drill scenario with initial metadata and node structure.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly difficultyLevel?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +129,17 @@ export namespace createDrillScenario {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly incidentType: ActionParam.PrimitiveType<'string'>;
+
     readonly nodeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly scenarioId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly terminalCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly scenarioName: ActionParam.PrimitiveType<'string'>;
+
+    readonly terminalOutcomeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace createDrillScenario {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Author a new OT incident-response training scenario with branching nodes and terminal outcomes.
+     * Author a new OT cyber-incident drill scenario with initial metadata and node structure.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createDrillScenario.Params,
@@ -132,29 +164,33 @@ export namespace createDrillScenario {
 }
 
 /**
- * Author a new OT incident-response training scenario with branching nodes and terminal outcomes.
+ * Author a new OT cyber-incident drill scenario with initial metadata and node structure.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [difficultyLevel]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} facilityType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} incidentType
  * @param {ActionParam.PrimitiveType<"integer">} [nodeCount]
- * @param {ActionParam.PrimitiveType<"string">} scenarioId
- * @param {ActionParam.PrimitiveType<"integer">} [terminalCount]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scenarioName
+ * @param {ActionParam.PrimitiveType<"integer">} [terminalOutcomeCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createDrillScenario extends ActionDefinition<createDrillScenario.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createDrillScenario';
-    description: 'Author a new OT incident-response training scenario with branching nodes and terminal outcomes.';
+    description: 'Author a new OT cyber-incident drill scenario with initial metadata and node structure.';
     displayName: 'Create Drill Scenario';
     modifiedEntities: {
       DrillScenario: {

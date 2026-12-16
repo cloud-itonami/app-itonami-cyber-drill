@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordComplianceAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessedAt: {
-      displayName: 'AssessedAt';
+    assessmentDate: {
+      displayName: 'AssessmentDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    assessmentId: {
-      displayName: 'AssessmentId';
+    assessorId: {
+      displayName: 'AssessorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    complianceLevel: {
-      displayName: 'ComplianceLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,6 +53,12 @@ export namespace recordComplianceAssessment {
       nullable: false;
       type: 'string';
     };
+    gapCount: {
+      displayName: 'GapCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,10 +71,28 @@ export namespace recordComplianceAssessment {
       nullable: true;
       type: 'string';
     };
-    requirementCode: {
-      displayName: 'RequirementCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    overallRating: {
+      displayName: 'OverallRating';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    remediationRequired: {
+      displayName: 'RemediationRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +110,14 @@ export namespace recordComplianceAssessment {
   };
 
   /**
-   * Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.
+   * Log a formal compliance assessment mapping session outcomes against regulatory requirements.
    */
   export interface Params {
-    readonly assessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly assessmentDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+    readonly assessorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +127,19 @@ export namespace recordComplianceAssessment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gapCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly notes?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requirementCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly overallRating: ActionParam.PrimitiveType<'string'>;
+
+    readonly remediationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordComplianceAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.
+     * Log a formal compliance assessment mapping session outcomes against regulatory requirements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordComplianceAssessment.Params,
@@ -132,29 +164,33 @@ export namespace recordComplianceAssessment {
 }
 
 /**
- * Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.
+ * Log a formal compliance assessment mapping session outcomes against regulatory requirements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessedAt]
- * @param {ActionParam.PrimitiveType<"string">} assessmentId
- * @param {ActionParam.PrimitiveType<"string">} complianceLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} assessmentDate
+ * @param {ActionParam.PrimitiveType<"string">} [assessorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} gapCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [notes]
- * @param {ActionParam.PrimitiveType<"string">} requirementCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} overallRating
+ * @param {ActionParam.PrimitiveType<"boolean">} [remediationRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordComplianceAssessment extends ActionDefinition<recordComplianceAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordComplianceAssessment';
-    description: "Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.";
+    description: 'Log a formal compliance assessment mapping session outcomes against regulatory requirements.';
     displayName: 'Record Compliance Assessment';
     modifiedEntities: {
       ComplianceAssessment: {

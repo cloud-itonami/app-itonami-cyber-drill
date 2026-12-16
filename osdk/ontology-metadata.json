@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-trainee-session": {
       "apiName": "complete-trainee-session",
-      "description": "Finalize a training session, computing the aggregate score and marking completion.",
+      "description": "Finalize a training session, computing aggregate scores and determining terminal outcome.",
       "displayName": "Complete Trainee Session",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CompletedTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -35,7 +44,7 @@
           },
           "description": "",
           "displayName": "DevicePlatform",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -83,15 +92,6 @@
             }
           }
         },
-        "finalScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FinalScore",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,30 +127,57 @@
             }
           }
         },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "startedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "StartedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalScore",
           "required": false,
           "typeClasses": []
         },
-        "traineeRole": {
+        "traineeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TraineeRole",
+          "displayName": "TraineeId",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "create-drill-scenario": {
       "apiName": "create-drill-scenario",
-      "description": "Author a new OT incident-response training scenario with branching nodes and terminal outcomes.",
+      "description": "Author a new OT cyber-incident drill scenario with initial metadata and node structure.",
       "displayName": "Create Drill Scenario",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,6 +230,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "difficultyLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DifficultyLevel",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,6 +330,15 @@
             }
           }
         },
+        "incidentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncidentType",
+          "required": true,
+          "typeClasses": []
+        },
         "nodeCount": {
           "dataType": {
             "type": "integer"
@@ -294,31 +348,40 @@
           "required": false,
           "typeClasses": []
         },
-        "scenarioId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScenarioId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scenarioName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScenarioName",
           "required": true,
           "typeClasses": []
         },
-        "terminalCount": {
+        "terminalOutcomeCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TerminalCount",
+          "displayName": "TerminalOutcomeCount",
           "required": false,
-          "typeClasses": []
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Title",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +408,7 @@
     },
     "record-compliance-assessment": {
       "apiName": "record-compliance-assessment",
-      "description": "Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.",
+      "description": "Log a formal compliance assessment mapping session outcomes against regulatory requirements.",
       "displayName": "Record Compliance Assessment",
       "operations": [
         {
@@ -354,31 +417,31 @@
         }
       ],
       "parameters": {
-        "assessedAt": {
+        "assessmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssessedAt",
+          "displayName": "AssessmentDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "assessorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssessorId",
           "required": false,
           "typeClasses": []
         },
-        "assessmentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "complianceLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ComplianceLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -435,6 +498,15 @@
             }
           }
         },
+        "gapCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GapCount",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -479,13 +551,40 @@
           "required": false,
           "typeClasses": []
         },
-        "requirementCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequirementCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "overallRating": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OverallRating",
           "required": true,
+          "typeClasses": []
+        },
+        "remediationRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RemediationRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +611,7 @@
     },
     "score-decision-branch": {
       "apiName": "score-decision-branch",
-      "description": "Evaluate a decision branch against a regulatory framework and assign a quality score.",
+      "description": "Record the trainee's choice and compute the regulatory-aligned score for a selected branch.",
       "displayName": "Score Decision Branch",
       "operations": [
         {
@@ -521,22 +620,22 @@
         }
       ],
       "parameters": {
-        "actionDescription": {
+        "branchLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActionDescription",
+          "displayName": "BranchLabel",
           "required": true,
           "typeClasses": []
         },
-        "branchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BranchId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -634,6 +733,15 @@
           },
           "description": "",
           "displayName": "IsGoodChoice",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -646,12 +754,30 @@
           "required": false,
           "typeClasses": []
         },
-        "score": {
+        "regulatoryAlignment": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegulatoryAlignment",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scoreWeight": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Score",
+          "displayName": "ScoreWeight",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +805,7 @@
     },
     "start-trainee-session": {
       "apiName": "start-trainee-session",
-      "description": "Initiate a new training session for a trainee on a selected drill scenario.",
+      "description": "Initiate a new training session for a trainee against a selected drill scenario.",
       "displayName": "Start Trainee Session",
       "operations": [
         {
@@ -688,12 +814,21 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CompletedTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -712,7 +847,7 @@
           },
           "description": "",
           "displayName": "DevicePlatform",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -760,15 +895,6 @@
             }
           }
         },
-        "finalScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FinalScore",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -804,30 +930,57 @@
             }
           }
         },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "startedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "StartedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalScore",
           "required": false,
           "typeClasses": []
         },
-        "traineeRole": {
+        "traineeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TraineeRole",
+          "displayName": "TraineeId",
           "required": true,
           "typeClasses": []
         },
@@ -856,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cyber-drill under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ComplianceAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,11 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "session",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "session",
+          "displayName": "sourceSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TraineeSession.session-produces-assessment.ComplianceAssessment",
+          "linkTypeRid": "ri.TraineeSession.trainee-session-produces-assessment.ComplianceAssessment",
           "objectTypeApiName": "TraineeSession",
           "status": "ACTIVE"
         }
@@ -988,7 +1133,7 @@
         "aliases": [],
         "apiName": "ComplianceAssessment",
         "datasources": [],
-        "description": "An evaluation record mapping a trainee's decision at a node against a specific regulatory framework requirement.",
+        "description": "An evaluation record mapping a trainee's decision outcomes against regulatory framework requirements.",
         "displayName": "Compliance Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -998,36 +1143,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessedAt": {
+          "assessmentDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssessedAt",
-            "rid": "ri.ComplianceAssessment.assessedAt",
+            "displayName": "AssessmentDate",
+            "rid": "ri.ComplianceAssessment.assessmentDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assessmentId": {
+          "assessorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssessmentId",
-            "rid": "ri.ComplianceAssessment.assessmentId",
+            "displayName": "AssessorId",
+            "rid": "ri.ComplianceAssessment.assessorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "complianceLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComplianceLevel",
-            "rid": "ri.ComplianceAssessment.complianceLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComplianceAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1082,6 +1227,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gapCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GapCount",
+            "rid": "ri.ComplianceAssessment.gapCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1106,12 +1263,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requirementCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequirementCode",
-            "rid": "ri.ComplianceAssessment.requirementCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComplianceAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overallRating": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OverallRating",
+            "rid": "ri.ComplianceAssessment.overallRating",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remediationRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RemediationRequired",
+            "rid": "ri.ComplianceAssessment.remediationRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComplianceAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1152,7 +1345,7 @@
     "DecisionBranch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1161,19 +1354,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "node",
+          "apiName": "parentDecisionNode",
           "cardinality": "ONE",
-          "displayName": "node",
+          "displayName": "parentDecisionNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DecisionNode.node-offers-branch.DecisionBranch",
+          "linkTypeRid": "ri.DecisionNode.decision-node-offers-branch.DecisionBranch",
           "objectTypeApiName": "DecisionNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evaluatingFrameworks",
+          "apiName": "alignedFrameworks",
           "cardinality": "MANY",
-          "displayName": "evaluatingFrameworks",
-          "linkTypeRid": "ri.DecisionBranch.branch-evaluated-by.RegulatoryFramework",
+          "displayName": "alignedFrameworks",
+          "linkTypeRid": "ri.DecisionBranch.decision-branch-aligns-to-framework.RegulatoryFramework",
           "objectTypeApiName": "RegulatoryFramework",
           "status": "ACTIVE"
         }
@@ -1182,7 +1375,7 @@
         "aliases": [],
         "apiName": "DecisionBranch",
         "datasources": [],
-        "description": "A specific choice available at a decision node, linked to a regulatory framework and scored for quality.",
+        "description": "An individual choice option available at a decision node, with associated regulatory scoring.",
         "displayName": "Decision Branch",
         "icon": {
           "color": "#2D72D2",
@@ -1192,24 +1385,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actionDescription": {
+          "branchLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActionDescription",
-            "rid": "ri.DecisionBranch.actionDescription",
+            "displayName": "BranchLabel",
+            "rid": "ri.DecisionBranch.branchLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "branchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BranchId",
-            "rid": "ri.DecisionBranch.branchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DecisionBranch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1288,6 +1481,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DecisionBranch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
@@ -1300,12 +1505,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "score": {
+          "regulatoryAlignment": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegulatoryAlignment",
+            "rid": "ri.DecisionBranch.regulatoryAlignment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DecisionBranch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scoreWeight": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Score",
-            "rid": "ri.DecisionBranch.score",
+            "displayName": "ScoreWeight",
+            "rid": "ri.DecisionBranch.scoreWeight",
             "status": {
               "type": "active"
             },
@@ -1346,7 +1575,7 @@
     "DecisionNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1355,19 +1584,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "scenario",
+          "apiName": "parentScenario",
           "cardinality": "ONE",
-          "displayName": "scenario",
+          "displayName": "parentScenario",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DrillScenario.scenario-contains-node.DecisionNode",
+          "linkTypeRid": "ri.DrillScenario.scenario-contains-decision-node.DecisionNode",
           "objectTypeApiName": "DrillScenario",
           "status": "ACTIVE"
         },
         {
-          "apiName": "branches",
+          "apiName": "availableBranches",
           "cardinality": "MANY",
-          "displayName": "branches",
-          "linkTypeRid": "ri.DecisionNode.node-offers-branch.DecisionBranch",
+          "displayName": "availableBranches",
+          "linkTypeRid": "ri.DecisionNode.decision-node-offers-branch.DecisionBranch",
           "objectTypeApiName": "DecisionBranch",
           "status": "ACTIVE"
         }
@@ -1376,7 +1605,7 @@
         "aliases": [],
         "apiName": "DecisionNode",
         "datasources": [],
-        "description": "A single branching point in a drill scenario where the trainee must choose an incident-response action.",
+        "description": "A single branching point within a drill scenario where the trainee must choose an action path.",
         "displayName": "Decision Node",
         "icon": {
           "color": "#2D72D2",
@@ -1386,12 +1615,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DecisionNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DecisionNode.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depthInTree": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DepthInTree",
+            "rid": "ri.DecisionNode.depthInTree",
             "status": {
               "type": "active"
             },
@@ -1458,36 +1711,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "nodeLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeId",
-            "rid": "ri.DecisionNode.nodeId",
+            "displayName": "NodeLabel",
+            "rid": "ri.DecisionNode.nodeLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcomeLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutcomeLabel",
-            "rid": "ri.DecisionNode.outcomeLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DecisionNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "prompt": {
+          "outcomeClassification": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Prompt",
-            "rid": "ri.DecisionNode.prompt",
+            "displayName": "OutcomeClassification",
+            "rid": "ri.DecisionNode.outcomeClassification",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "promptText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PromptText",
+            "rid": "ri.DecisionNode.promptText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DecisionNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1540,7 +1817,7 @@
     "DrillScenario": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1549,20 +1826,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "nodes",
+          "apiName": "decisionNodes",
           "cardinality": "MANY",
-          "displayName": "nodes",
-          "linkTypeRid": "ri.DrillScenario.scenario-contains-node.DecisionNode",
+          "displayName": "decisionNodes",
+          "linkTypeRid": "ri.DrillScenario.scenario-contains-decision-node.DecisionNode",
           "objectTypeApiName": "DecisionNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sessions",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "sourceSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TraineeSession.session-uses-scenario.DrillScenario",
+          "linkTypeRid": "ri.TraineeSession.trainee-session-executes-scenario.DrillScenario",
           "objectTypeApiName": "TraineeSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cyber-drill-ot-training-to-repository-anchor.DrillScenario",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cyber-drill-ot-training-to-canonical-parent.DrillScenario",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1570,7 +1865,7 @@
         "aliases": [],
         "apiName": "DrillScenario",
         "datasources": [],
-        "description": "A complete OT incident-response training scenario containing a decision tree of branching nodes and terminal outcomes.",
+        "description": "A complete OT cyber-incident training scenario containing decision nodes, regulatory mappings, and terminal outcomes.",
         "displayName": "Drill Scenario",
         "icon": {
           "color": "#2D72D2",
@@ -1580,12 +1875,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DrillScenario.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DrillScenario.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "difficultyLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DifficultyLevel",
+            "rid": "ri.DrillScenario.difficultyLevel",
             "status": {
               "type": "active"
             },
@@ -1652,6 +1971,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "incidentType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncidentType",
+            "rid": "ri.DrillScenario.incidentType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeCount": {
             "dataType": {
               "type": "integer"
@@ -1664,36 +1995,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scenarioId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScenarioId",
-            "rid": "ri.DrillScenario.scenarioId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DrillScenario.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "terminalCount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DrillScenario.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scenarioName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScenarioName",
+            "rid": "ri.DrillScenario.scenarioName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "terminalOutcomeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TerminalCount",
-            "rid": "ri.DrillScenario.terminalCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.DrillScenario.title",
+            "displayName": "TerminalOutcomeCount",
+            "rid": "ri.DrillScenario.terminalOutcomeCount",
             "status": {
               "type": "active"
             },
@@ -1734,7 +2077,7 @@
     "RegulatoryFramework": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1743,11 +2086,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "branch",
+          "apiName": "sourceBranch",
           "cardinality": "ONE",
-          "displayName": "branch",
+          "displayName": "sourceBranch",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DecisionBranch.branch-evaluated-by.RegulatoryFramework",
+          "linkTypeRid": "ri.DecisionBranch.decision-branch-aligns-to-framework.RegulatoryFramework",
           "objectTypeApiName": "DecisionBranch",
           "status": "ACTIVE"
         }
@@ -1756,7 +2099,7 @@
         "aliases": [],
         "apiName": "RegulatoryFramework",
         "datasources": [],
-        "description": "An OT cybersecurity standard or guideline used to score decision quality (NIST CSF 2.0, IEC 62443-3-3, METI, IPA J-CSIP).",
+        "description": "An OT cybersecurity regulatory standard used to score decision branches.",
         "displayName": "Regulatory Framework",
         "icon": {
           "color": "#2D72D2",
@@ -1766,6 +2109,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegulatoryFramework.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1850,12 +2205,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApplicable": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApplicable",
-            "rid": "ri.RegulatoryFramework.isApplicable",
+            "displayName": "IsActive",
+            "rid": "ri.RegulatoryFramework.isActive",
             "status": {
               "type": "active"
             },
@@ -1868,6 +2223,42 @@
             },
             "displayName": "IssuingBody",
             "rid": "ri.RegulatoryFramework.issuingBody",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdiction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Jurisdiction",
+            "rid": "ri.RegulatoryFramework.jurisdiction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegulatoryFramework.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegulatoryFramework.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1920,7 +2311,7 @@
     "TraineeSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1929,18 +2320,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "scenarios",
+          "apiName": "executedScenarios",
           "cardinality": "MANY",
-          "displayName": "scenarios",
-          "linkTypeRid": "ri.TraineeSession.session-uses-scenario.DrillScenario",
+          "displayName": "executedScenarios",
+          "linkTypeRid": "ri.TraineeSession.trainee-session-executes-scenario.DrillScenario",
           "objectTypeApiName": "DrillScenario",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assessments",
+          "apiName": "complianceAssessments",
           "cardinality": "MANY",
-          "displayName": "assessments",
-          "linkTypeRid": "ri.TraineeSession.session-produces-assessment.ComplianceAssessment",
+          "displayName": "complianceAssessments",
+          "linkTypeRid": "ri.TraineeSession.trainee-session-produces-assessment.ComplianceAssessment",
           "objectTypeApiName": "ComplianceAssessment",
           "status": "ACTIVE"
         }
@@ -1949,7 +2340,7 @@
         "aliases": [],
         "apiName": "TraineeSession",
         "datasources": [],
-        "description": "A single training session where a trainee works through a drill scenario, recording decisions and outcomes.",
+        "description": "A single training session where a trainee works through a drill scenario, recording decisions and scores.",
         "displayName": "Trainee Session",
         "icon": {
           "color": "#2D72D2",
@@ -1959,12 +2350,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TraineeSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.TraineeSession.completedAt",
+            "displayName": "CompletedTimestamp",
+            "rid": "ri.TraineeSession.completedTimestamp",
             "status": {
               "type": "active"
             },
@@ -2031,18 +2434,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "finalScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FinalScore",
-            "rid": "ri.TraineeSession.finalScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2055,36 +2446,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.TraineeSession.sessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TraineeSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TraineeSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionStatus",
+            "rid": "ri.TraineeSession.sessionStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.TraineeSession.startedAt",
+            "displayName": "StartedTimestamp",
+            "rid": "ri.TraineeSession.startedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "traineeRole": {
+          "totalScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalScore",
+            "rid": "ri.TraineeSession.totalScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "traineeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TraineeRole",
-            "rid": "ri.TraineeSession.traineeRole",
+            "displayName": "TraineeId",
+            "rid": "ri.TraineeSession.traineeId",
             "status": {
               "type": "active"
             },
@@ -2121,54 +2548,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cyberDrillOtTrainingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cyberDrillOtTrainingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cyber-drill-ot-training-to-repository-anchor.DrillScenario",
+          "objectTypeApiName": "DrillScenario",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cyberDrillOtTrainingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cyberDrillOtTrainingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cyber-drill-ot-training-to-canonical-parent.DrillScenario",
+          "objectTypeApiName": "DrillScenario",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCyberDrill",
-    "description": "Ontology for OT cybersecurity decision-training scenarios, branching logic, and regulatory compliance scoring used in the cyber-drill WebVR application.",
-    "displayName": "Cyber Drill OT Decision Training Ontology",
+    "description": "Models OT (operational-technology) cyber-incident decision drills where trainees navigate branching scenarios scored against NIST CSF 2.0, IEC 62443-3-3, METI factory guidelines, and IPA J-CSIP regula",
+    "displayName": "OT Cybersecurity Decision Training Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cyber-drill-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

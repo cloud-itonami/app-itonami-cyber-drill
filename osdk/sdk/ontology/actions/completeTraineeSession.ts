@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeTraineeSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedTimestamp: {
+      displayName: 'CompletedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -26,7 +32,7 @@ export namespace completeTraineeSession {
     devicePlatform: {
       displayName: 'DevicePlatform';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -47,32 +53,44 @@ export namespace completeTraineeSession {
       nullable: false;
       type: 'string';
     };
-    finalScore: {
-      displayName: 'FinalScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionStatus: {
+      displayName: 'SessionStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    startedTimestamp: {
+      displayName: 'StartedTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    traineeRole: {
-      displayName: 'TraineeRole';
+    totalScore: {
+      displayName: 'TotalScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    traineeId: {
+      displayName: 'TraineeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +110,16 @@ export namespace completeTraineeSession {
   };
 
   /**
-   * Finalize a training session, computing the aggregate score and marking completion.
+   * Finalize a training session, computing aggregate scores and determining terminal outcome.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly devicePlatform: ActionParam.PrimitiveType<'string'>;
+    readonly devicePlatform?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +127,19 @@ export namespace completeTraineeSession {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finalScore?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly traineeRole: ActionParam.PrimitiveType<'string'>;
+    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly totalScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly traineeId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace completeTraineeSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize a training session, computing the aggregate score and marking completion.
+     * Finalize a training session, computing aggregate scores and determining terminal outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeTraineeSession.Params,
@@ -140,30 +164,33 @@ export namespace completeTraineeSession {
 }
 
 /**
- * Finalize a training session, computing the aggregate score and marking completion.
+ * Finalize a training session, computing aggregate scores and determining terminal outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} devicePlatform
+ * @param {ActionParam.PrimitiveType<"string">} [devicePlatform]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [finalScore]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} traineeRole
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} [totalScore]
+ * @param {ActionParam.PrimitiveType<"string">} traineeId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeTraineeSession extends ActionDefinition<completeTraineeSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeTraineeSession';
-    description: 'Finalize a training session, computing the aggregate score and marking completion.';
+    description: 'Finalize a training session, computing aggregate scores and determining terminal outcome.';
     displayName: 'Complete Trainee Session';
     modifiedEntities: {
       TraineeSession: {

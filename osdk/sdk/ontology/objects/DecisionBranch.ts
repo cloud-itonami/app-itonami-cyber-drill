@@ -18,37 +18,40 @@ import type {
 
 export namespace DecisionBranch {
   export type PropertyKeys =
-    | 'actionDescription'
-    | 'branchId'
+    | 'branchLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isGoodChoice'
+    | 'ontologyVerificationState'
     | 'rationale'
-    | 'score'
+    | 'regulatoryAlignment'
+    | 'repositoryAnchorId'
+    | 'scoreWeight'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatingFrameworks: RegulatoryFramework.ObjectSet;
-    readonly node: $SingleLinkAccessor<DecisionNode>;
+    readonly alignedFrameworks: RegulatoryFramework.ObjectSet;
+    readonly parentDecisionNode: $SingleLinkAccessor<DecisionNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionDescription'
+     *   display name: 'BranchLabel'
      */
-    readonly actionDescription: $PropType['string'] | undefined;
+    readonly branchLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BranchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly branchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +91,33 @@ export namespace DecisionBranch {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Score'
+     *   display name: 'RegulatoryAlignment'
      */
-    readonly score: $PropType['double'] | undefined;
+    readonly regulatoryAlignment: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScoreWeight'
+     */
+    readonly scoreWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface DecisionBranch extends $ObjectTypeDefinition {
     strictProps: DecisionBranch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DecisionBranch';
-    description: 'A specific choice available at a decision node, linked to a regulatory framework and scored for quality.';
+    description: 'An individual choice option available at a decision node, with associated regulatory scoring.';
     displayName: 'Decision Branch';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface DecisionBranch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatingFrameworks: $ObjectMetadata.Link<RegulatoryFramework, true>;
-      node: $ObjectMetadata.Link<DecisionNode, false>;
+      alignedFrameworks: $ObjectMetadata.Link<RegulatoryFramework, true>;
+      parentDecisionNode: $ObjectMetadata.Link<DecisionNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,15 @@ export interface DecisionBranch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActionDescription'
+       *   display name: 'BranchLabel'
        */
-      actionDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      branchLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BranchId'
+       *   display name: 'CanonicalTargetId'
        */
-      branchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +233,33 @@ export interface DecisionBranch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Score'
+       *   display name: 'RegulatoryAlignment'
        */
-      score: $PropertyDef<'double', 'nullable', 'single'>;
+      regulatoryAlignment: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScoreWeight'
+       */
+      scoreWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

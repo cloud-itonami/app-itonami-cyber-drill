@@ -18,31 +18,47 @@ import type {
 
 export namespace DecisionNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'depthInTree'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isTerminal'
-    | 'nodeId'
-    | 'outcomeLabel'
-    | 'prompt'
+    | 'nodeLabel'
+    | 'ontologyVerificationState'
+    | 'outcomeClassification'
+    | 'promptText'
+    | 'repositoryAnchorId'
     | 'timeLimitSeconds'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly branches: DecisionBranch.ObjectSet;
-    readonly scenario: $SingleLinkAccessor<DrillScenario>;
+    readonly availableBranches: DecisionBranch.ObjectSet;
+    readonly parentScenario: $SingleLinkAccessor<DrillScenario>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepthInTree'
+     */
+    readonly depthInTree: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +92,33 @@ export namespace DecisionNode {
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'NodeLabel'
      */
-    readonly nodeId: $PropType['string'] | undefined;
+    readonly nodeLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcomeLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Prompt'
+     *   display name: 'OutcomeClassification'
      */
-    readonly prompt: $PropType['string'] | undefined;
+    readonly outcomeClassification: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PromptText'
+     */
+    readonly promptText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface DecisionNode extends $ObjectTypeDefinition {
     strictProps: DecisionNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DecisionNode';
-    description: 'A single branching point in a drill scenario where the trainee must choose an incident-response action.';
+    description: 'A single branching point within a drill scenario where the trainee must choose an action path.';
     displayName: 'Decision Node';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface DecisionNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      branches: $ObjectMetadata.Link<DecisionBranch, true>;
-      scenario: $ObjectMetadata.Link<DrillScenario, false>;
+      availableBranches: $ObjectMetadata.Link<DecisionBranch, true>;
+      parentScenario: $ObjectMetadata.Link<DrillScenario, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +192,21 @@ export interface DecisionNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepthInTree'
+       */
+      depthInTree: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +240,33 @@ export interface DecisionNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'NodeLabel'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      outcomeLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Prompt'
+       *   display name: 'OutcomeClassification'
        */
-      prompt: $PropertyDef<'string', 'nullable', 'single'>;
+      outcomeClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PromptText'
+       */
+      promptText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

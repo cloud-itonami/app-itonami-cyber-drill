@@ -17,42 +17,46 @@ import type {
 
 export namespace ComplianceAssessment {
   export type PropertyKeys =
-    | 'assessedAt'
-    | 'assessmentId'
-    | 'complianceLevel'
+    | 'assessmentDate'
+    | 'assessorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gapCount'
     | 'governanceStatus'
     | 'notes'
-    | 'requirementCode'
+    | 'ontologyVerificationState'
+    | 'overallRating'
+    | 'remediationRequired'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<TraineeSession>;
+    readonly sourceSession: $SingleLinkAccessor<TraineeSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAt'
+     *   display name: 'AssessmentDate'
      */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly assessmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'AssessorId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly assessorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,6 +84,12 @@ export namespace ComplianceAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'GapCount'
+     */
+    readonly gapCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,9 +102,27 @@ export namespace ComplianceAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'RequirementCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requirementCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OverallRating'
+     */
+    readonly overallRating: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RemediationRequired'
+     */
+    readonly remediationRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface ComplianceAssessment extends $ObjectTypeDefinition {
     strictProps: ComplianceAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComplianceAssessment';
-    description: "An evaluation record mapping a trainee's decision at a node against a specific regulatory framework requirement.";
+    description: "An evaluation record mapping a trainee's decision outcomes against regulatory framework requirements.";
     displayName: 'Compliance Assessment';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface ComplianceAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<TraineeSession, false>;
+      sourceSession: $ObjectMetadata.Link<TraineeSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +189,21 @@ export interface ComplianceAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAt'
+       *   display name: 'AssessmentDate'
        */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'AssessorId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      assessorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +231,12 @@ export interface ComplianceAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GapCount'
+       */
+      gapCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +249,27 @@ export interface ComplianceAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequirementCode'
+       *   display name: 'OntologyVerificationState'
        */
-      requirementCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OverallRating'
+       */
+      overallRating: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RemediationRequired'
+       */
+      remediationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

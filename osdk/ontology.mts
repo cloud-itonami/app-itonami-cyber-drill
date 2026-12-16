@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cyber-drill under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objDrillScenario = defineObject({
   apiName: "DrillScenario",
   displayName: "Drill Scenario",
   pluralDisplayName: "Drill Scenarios",
-  description: "A complete OT incident-response training scenario containing a decision tree of branching nodes and terminal outcomes.",
+  description: "A complete OT cyber-incident training scenario containing decision nodes, regulatory mappings, and terminal outcomes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    scenarioId: str(),
-    title: str(),
+    scenarioName: str(),
+    incidentType: str(),
     facilityType: str(),
     nodeCount: int(),
-    terminalCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    terminalOutcomeCount: int(),
+    difficultyLevel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,45 +156,25 @@ export const objDecisionNode = defineObject({
   apiName: "DecisionNode",
   displayName: "Decision Node",
   pluralDisplayName: "Decision Nodes",
-  description: "A single branching point in a drill scenario where the trainee must choose an incident-response action.",
+  description: "A single branching point within a drill scenario where the trainee must choose an action path.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    nodeId: str(),
-    prompt: str(),
+    nodeLabel: str(),
+    promptText: str(),
     timeLimitSeconds: int(),
     isTerminal: bool(),
-    outcomeLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRegulatoryFramework = defineObject({
-  apiName: "RegulatoryFramework",
-  displayName: "Regulatory Framework",
-  pluralDisplayName: "Regulatory Frameworks",
-  description: "An OT cybersecurity standard or guideline used to score decision quality (NIST CSF 2.0, IEC 62443-3-3, METI, IPA J-CSIP).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    frameworkCode: str(),
-    frameworkName: str(),
-    issuingBody: str(),
-    version: str(),
-    isApplicable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    outcomeClassification: str(),
+    depthInTree: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +184,52 @@ export const objDecisionBranch = defineObject({
   apiName: "DecisionBranch",
   displayName: "Decision Branch",
   pluralDisplayName: "Decision Branchs",
-  description: "A specific choice available at a decision node, linked to a regulatory framework and scored for quality.",
+  description: "An individual choice option available at a decision node, with associated regulatory scoring.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    branchId: str(),
-    actionDescription: str(),
-    score: dbl(),
+    branchLabel: str(),
+    scoreWeight: dbl(),
     isGoodChoice: bool(),
     rationale: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    regulatoryAlignment: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRegulatoryFramework = defineObject({
+  apiName: "RegulatoryFramework",
+  displayName: "Regulatory Framework",
+  pluralDisplayName: "Regulatory Frameworks",
+  description: "An OT cybersecurity regulatory standard used to score decision branches.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    frameworkCode: str(),
+    frameworkName: str(),
+    issuingBody: str(),
+    jurisdiction: str(),
+    version: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,22 +239,25 @@ export const objTraineeSession = defineObject({
   apiName: "TraineeSession",
   displayName: "Trainee Session",
   pluralDisplayName: "Trainee Sessions",
-  description: "A single training session where a trainee works through a drill scenario, recording decisions and outcomes.",
+  description: "A single training session where a trainee works through a drill scenario, recording decisions and scores.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionId: str(),
-    traineeRole: str(),
+    traineeId: str(),
+    sessionStatus: str(),
+    startedTimestamp: ts(),
+    completedTimestamp: ts(),
+    totalScore: dbl(),
     devicePlatform: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    finalScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,171 +267,202 @@ export const objComplianceAssessment = defineObject({
   apiName: "ComplianceAssessment",
   displayName: "Compliance Assessment",
   pluralDisplayName: "Compliance Assessments",
-  description: "An evaluation record mapping a trainee's decision at a node against a specific regulatory framework requirement.",
+  description: "An evaluation record mapping a trainee's decision outcomes against regulatory framework requirements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    assessmentId: str(),
-    requirementCode: str(),
-    complianceLevel: str(),
+    assessmentDate: ts(),
+    overallRating: str(),
+    gapCount: int(),
+    remediationRequired: bool(),
+    assessorId: str(),
     notes: str(),
-    assessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkScenarioContainsNode = defineLink({
-  apiName: "scenarioContainsNode",
+export const linkScenarioContainsDecisionNode = defineLink({
+  apiName: "scenarioContainsDecisionNode",
   one: {
     object: objDrillScenario,
     metadata: {
-      apiName: "nodes",
-      displayName: "nodes",
-      pluralDisplayName: "nodes",
+      apiName: "decisionNodes",
+      displayName: "decisionNodes",
+      pluralDisplayName: "decisionNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDecisionNode,
     metadata: {
-      apiName: "scenario",
-      displayName: "scenario",
-      pluralDisplayName: "scenario",
+      apiName: "parentScenario",
+      displayName: "parentScenario",
+      pluralDisplayName: "parentScenario",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkNodeOffersBranch = defineLink({
-  apiName: "nodeOffersBranch",
+export const linkDecisionNodeOffersBranch = defineLink({
+  apiName: "decisionNodeOffersBranch",
   one: {
     object: objDecisionNode,
     metadata: {
-      apiName: "branches",
-      displayName: "branches",
-      pluralDisplayName: "branches",
+      apiName: "availableBranches",
+      displayName: "availableBranches",
+      pluralDisplayName: "availableBranches",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDecisionBranch,
     metadata: {
-      apiName: "node",
-      displayName: "node",
-      pluralDisplayName: "node",
+      apiName: "parentDecisionNode",
+      displayName: "parentDecisionNode",
+      pluralDisplayName: "parentDecisionNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBranchEvaluatedBy = defineLink({
-  apiName: "branchEvaluatedBy",
+export const linkDecisionBranchAlignsToFramework = defineLink({
+  apiName: "decisionBranchAlignsToFramework",
   one: {
     object: objDecisionBranch,
     metadata: {
-      apiName: "evaluatingFrameworks",
-      displayName: "evaluatingFrameworks",
-      pluralDisplayName: "evaluatingFrameworks",
+      apiName: "alignedFrameworks",
+      displayName: "alignedFrameworks",
+      pluralDisplayName: "alignedFrameworks",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRegulatoryFramework,
     metadata: {
-      apiName: "branch",
-      displayName: "branch",
-      pluralDisplayName: "branch",
+      apiName: "sourceBranch",
+      displayName: "sourceBranch",
+      pluralDisplayName: "sourceBranch",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionUsesScenario = defineLink({
-  apiName: "sessionUsesScenario",
+export const linkTraineeSessionExecutesScenario = defineLink({
+  apiName: "traineeSessionExecutesScenario",
   one: {
     object: objTraineeSession,
     metadata: {
-      apiName: "scenarios",
-      displayName: "scenarios",
-      pluralDisplayName: "scenarios",
+      apiName: "executedScenarios",
+      displayName: "executedScenarios",
+      pluralDisplayName: "executedScenarios",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDrillScenario,
     metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionProducesAssessment = defineLink({
-  apiName: "sessionProducesAssessment",
+export const linkTraineeSessionProducesAssessment = defineLink({
+  apiName: "traineeSessionProducesAssessment",
   one: {
     object: objTraineeSession,
     metadata: {
-      apiName: "assessments",
-      displayName: "assessments",
-      pluralDisplayName: "assessments",
+      apiName: "complianceAssessments",
+      displayName: "complianceAssessments",
+      pluralDisplayName: "complianceAssessments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objComplianceAssessment,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cyberDrillOtTrainingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "cyberDrillOtTrainingGovernedRecords",
+      displayName: "cyberDrillOtTrainingGovernedRecords",
+      pluralDisplayName: "cyberDrillOtTrainingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDrillScenario,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "cyberDrillOtTrainingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "cyberDrillOtTrainingDomainItems",
+      displayName: "cyberDrillOtTrainingDomainItems",
+      pluralDisplayName: "cyberDrillOtTrainingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDrillScenario,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateDrillScenario = defineCreateObjectAction({
   objectType: objDrillScenario,
   apiName: "create-drill-scenario",
   displayName: "Create Drill Scenario",
-  description: "Author a new OT incident-response training scenario with branching nodes and terminal outcomes.",
+  description: "Author a new OT cyber-incident drill scenario with initial metadata and node structure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    scenarioId: reqStr(),
-    title: reqStr(),
+    scenarioName: reqStr(),
+    incidentType: reqStr(),
     facilityType: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionScoreDecisionBranch = defineCreateObjectAction({
-  objectType: objDecisionBranch,
-  apiName: "score-decision-branch",
-  displayName: "Score Decision Branch",
-  description: "Evaluate a decision branch against a regulatory framework and assign a quality score.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    branchId: reqStr(),
-    actionDescription: reqStr(),
-    score: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +475,13 @@ export const actionStartTraineeSession = defineCreateObjectAction({
   objectType: objTraineeSession,
   apiName: "start-trainee-session",
   displayName: "Start Trainee Session",
-  description: "Initiate a new training session for a trainee on a selected drill scenario.",
+  description: "Initiate a new training session for a trainee against a selected drill scenario.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionId: reqStr(),
-    traineeRole: reqStr(),
-    devicePlatform: reqStr(),
+    traineeId: reqStr(),
+    sessionStatus: reqStr(),
+    startedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,17 +490,17 @@ export const actionStartTraineeSession = defineCreateObjectAction({
   },
 });
 
-export const actionRecordComplianceAssessment = defineCreateObjectAction({
-  objectType: objComplianceAssessment,
-  apiName: "record-compliance-assessment",
-  displayName: "Record Compliance Assessment",
-  description: "Log a compliance evaluation of a trainee's decision against a specific regulatory requirement.",
+export const actionScoreDecisionBranch = defineCreateObjectAction({
+  objectType: objDecisionBranch,
+  apiName: "score-decision-branch",
+  displayName: "Score Decision Branch",
+  description: "Record the trainee's choice and compute the regulatory-aligned score for a selected branch.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assessmentId: reqStr(),
-    requirementCode: reqStr(),
-    complianceLevel: reqStr(),
+    branchLabel: reqStr(),
+    scoreWeight: reqDbl(),
+    isGoodChoice: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +513,32 @@ export const actionCompleteTraineeSession = defineCreateObjectAction({
   objectType: objTraineeSession,
   apiName: "complete-trainee-session",
   displayName: "Complete Trainee Session",
-  description: "Finalize a training session, computing the aggregate score and marking completion.",
+  description: "Finalize a training session, computing aggregate scores and determining terminal outcome.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionId: reqStr(),
-    traineeRole: reqStr(),
-    devicePlatform: reqStr(),
+    traineeId: reqStr(),
+    sessionStatus: reqStr(),
+    startedTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordComplianceAssessment = defineCreateObjectAction({
+  objectType: objComplianceAssessment,
+  apiName: "record-compliance-assessment",
+  displayName: "Record Compliance Assessment",
+  description: "Log a formal compliance assessment mapping session outcomes against regulatory requirements.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    assessmentDate: reqTs(),
+    overallRating: reqStr(),
+    gapCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

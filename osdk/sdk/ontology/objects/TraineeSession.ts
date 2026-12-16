@@ -18,32 +18,41 @@ import type {
 
 export namespace TraineeSession {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'completedTimestamp'
     | 'createdAt'
     | 'devicePlatform'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'finalScore'
     | 'governanceStatus'
-    | 'sessionId'
-    | 'startedAt'
-    | 'traineeRole'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionStatus'
+    | 'startedTimestamp'
+    | 'totalScore'
+    | 'traineeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessments: ComplianceAssessment.ObjectSet;
-    readonly scenarios: DrillScenario.ObjectSet;
+    readonly complianceAssessments: ComplianceAssessment.ObjectSet;
+    readonly executedScenarios: DrillScenario.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedTimestamp'
+     */
+    readonly completedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +86,45 @@ export namespace TraineeSession {
     /**
      *   property status: active
      *
-     *   display name: 'FinalScore'
-     */
-    readonly finalScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TraineeRole'
+     *   display name: 'SessionStatus'
      */
-    readonly traineeRole: $PropType['string'] | undefined;
+    readonly sessionStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedTimestamp'
+     */
+    readonly startedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalScore'
+     */
+    readonly totalScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TraineeId'
+     */
+    readonly traineeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface TraineeSession extends $ObjectTypeDefinition {
     strictProps: TraineeSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TraineeSession';
-    description: 'A single training session where a trainee works through a drill scenario, recording decisions and outcomes.';
+    description: 'A single training session where a trainee works through a drill scenario, recording decisions and scores.';
     displayName: 'Trainee Session';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface TraineeSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<ComplianceAssessment, true>;
-      scenarios: $ObjectMetadata.Link<DrillScenario, true>;
+      complianceAssessments: $ObjectMetadata.Link<ComplianceAssessment, true>;
+      executedScenarios: $ObjectMetadata.Link<DrillScenario, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +192,15 @@ export interface TraineeSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedTimestamp'
+       */
+      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +234,45 @@ export interface TraineeSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinalScore'
-       */
-      finalScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TraineeRole'
+       *   display name: 'SessionStatus'
        */
-      traineeRole: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedTimestamp'
+       */
+      startedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalScore'
+       */
+      totalScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TraineeId'
+       */
+      traineeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

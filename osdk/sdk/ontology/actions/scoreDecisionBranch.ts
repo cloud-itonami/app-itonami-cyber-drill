@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scoreDecisionBranch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actionDescription: {
-      displayName: 'ActionDescription';
+    branchLabel: {
+      displayName: 'BranchLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    branchId: {
-      displayName: 'BranchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -56,8 +56,14 @@ export namespace scoreDecisionBranch {
     isGoodChoice: {
       displayName: 'IsGoodChoice';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     rationale: {
       displayName: 'Rationale';
@@ -65,8 +71,20 @@ export namespace scoreDecisionBranch {
       nullable: true;
       type: 'string';
     };
-    score: {
-      displayName: 'Score';
+    regulatoryAlignment: {
+      displayName: 'RegulatoryAlignment';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scoreWeight: {
+      displayName: 'ScoreWeight';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,12 +104,12 @@ export namespace scoreDecisionBranch {
   };
 
   /**
-   * Evaluate a decision branch against a regulatory framework and assign a quality score.
+   * Record the trainee's choice and compute the regulatory-aligned score for a selected branch.
    */
   export interface Params {
-    readonly actionDescription: ActionParam.PrimitiveType<'string'>;
+    readonly branchLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly branchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +121,17 @@ export namespace scoreDecisionBranch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isGoodChoice?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isGoodChoice: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly score: ActionParam.PrimitiveType<'double'>;
+    readonly regulatoryAlignment?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scoreWeight: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace scoreDecisionBranch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate a decision branch against a regulatory framework and assign a quality score.
+     * Record the trainee's choice and compute the regulatory-aligned score for a selected branch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scoreDecisionBranch.Params,
@@ -132,29 +156,32 @@ export namespace scoreDecisionBranch {
 }
 
 /**
- * Evaluate a decision branch against a regulatory framework and assign a quality score.
+ * Record the trainee's choice and compute the regulatory-aligned score for a selected branch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actionDescription
- * @param {ActionParam.PrimitiveType<"string">} branchId
+ * @param {ActionParam.PrimitiveType<"string">} branchLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isGoodChoice]
+ * @param {ActionParam.PrimitiveType<"boolean">} isGoodChoice
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [rationale]
- * @param {ActionParam.PrimitiveType<"double">} score
+ * @param {ActionParam.PrimitiveType<"string">} [regulatoryAlignment]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} scoreWeight
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface scoreDecisionBranch extends ActionDefinition<scoreDecisionBranch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scoreDecisionBranch';
-    description: 'Evaluate a decision branch against a regulatory framework and assign a quality score.';
+    description: "Record the trainee's choice and compute the regulatory-aligned score for a selected branch.";
     displayName: 'Score Decision Branch';
     modifiedEntities: {
       DecisionBranch: {
