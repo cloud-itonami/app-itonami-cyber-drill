@@ -15,6 +15,8 @@ export {
   DecisionBranch,
   DecisionNode,
   DrillScenario,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RegulatoryFramework,
   TraineeSession,
 } from './ontology/objects.js';

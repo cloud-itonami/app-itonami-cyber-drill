@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cyber-drill")
   (:iri-base "https://itonami.cloud/ns/cyber-drill-ot-training#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :cyber-drill-ot-training/DrillScenario
     (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/scenarioId :cyber-drill-ot-training/title :cyber-drill-ot-training/facilityType :cyber-drill-ot-training/nodeCount :cyber-drill-ot-training/terminalCount])
-    (:invariant "nodeCount >= 1 AND terminalCount == 2 AND every non-terminal node has at least two outgoing branches")
-    (:meaning "Ensures that every drill scenario has a valid decision tree structure with no orphaned nodes and exactly two terminal outcomes."))
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/scenarioName :cyber-drill-ot-training/incidentType :cyber-drill-ot-training/facilityType :cyber-drill-ot-training/nodeCount :cyber-drill-ot-training/terminalOutcomeCount :cyber-drill-ot-training/difficultyLevel])
+    (:invariant "nodeCount >= 1 AND terminalOutcomeCount == 2 AND every DecisionNode is reachable from the scenario root")
+    (:meaning "Ensures that every DrillScenario maintains a valid decision tree with no orphaned nodes and exactly two terminal outcomes (success and failu"))
 
   (class :cyber-drill-ot-training/DecisionNode
     (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/nodeId :cyber-drill-ot-training/prompt :cyber-drill-ot-training/timeLimitSeconds :cyber-drill-ot-training/isTerminal :cyber-drill-ot-training/outcomeLabel])
-    (:invariant "forAll branch in DecisionBranch: exists framework in RegulatoryFramework where branch.isApplicable == true")
-    (:meaning "Guarantees that each decision branch is evaluated against at least one applicable regulatory framework before scoring."))
-
-  (class :cyber-drill-ot-training/RegulatoryFramework
-    (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
-    (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/frameworkCode :cyber-drill-ot-training/frameworkName :cyber-drill-ot-training/issuingBody :cyber-drill-ot-training/version :cyber-drill-ot-training/isApplicable])
-    (:invariant "startedAt <= completedAt AND completedAt is not null after finalScore is set")
-    (:meaning "Enforces that a trainee session transitions monotonically from started to completed and cannot be reopened."))
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/nodeLabel :cyber-drill-ot-training/promptText :cyber-drill-ot-training/timeLimitSeconds :cyber-drill-ot-training/isTerminal :cyber-drill-ot-training/outcomeClassification :cyber-drill-ot-training/depthInTree])
+    (:invariant "isGoodChoice == true implies scoreWeight > 0 AND isGoodChoice == false implies scoreWeight < 0")
+    (:meaning "Guarantees that each DecisionBranch has a consistent scoreWeight and regulatoryAlignment that does not contradict the isGoodChoice classific"))
 
   (class :cyber-drill-ot-training/DecisionBranch
     (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/branchId :cyber-drill-ot-training/actionDescription :cyber-drill-ot-training/score :cyber-drill-ot-training/isGoodChoice :cyber-drill-ot-training/rationale])
-    (:invariant "forAll assessment in ComplianceAssessment: exists session in TraineeSession where assessment.session == session AND session.startedAt <= ass")
-    (:meaning "Ensures that compliance assessments are only created within the context of an active trainee session."))
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/branchLabel :cyber-drill-ot-training/scoreWeight :cyber-drill-ot-training/isGoodChoice :cyber-drill-ot-training/rationale :cyber-drill-ot-training/regulatoryAlignment])
+    (:invariant "sessionStatus in ['in-progress', 'completed', 'abandoned'] AND completedTimestamp is null when sessionStatus == 'in-progress'")
+    (:meaning "Enforces that a TraineeSession transitions monotonically through status states and cannot be restarted after completion."))
+
+  (class :cyber-drill-ot-training/RegulatoryFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cyber-drill-ot-training/entityId)
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/frameworkCode :cyber-drill-ot-training/frameworkName :cyber-drill-ot-training/issuingBody :cyber-drill-ot-training/jurisdiction :cyber-drill-ot-training/version :cyber-drill-ot-training/isActive])
+    (:invariant "COUNT(RegulatoryFramework WHERE frameworkCode == X AND isActive == true) <= 1")
+    (:meaning "Prevents duplicate active versions of the same RegulatoryFramework code within the ontology."))
 
   (class :cyber-drill-ot-training/TraineeSession
     (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/sessionId :cyber-drill-ot-training/traineeRole :cyber-drill-ot-training/devicePlatform :cyber-drill-ot-training/startedAt :cyber-drill-ot-training/completedAt :cyber-drill-ot-training/finalScore])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A single training session where a trainee works through a drill scenario, recording decisions and outcomes."))
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/traineeId :cyber-drill-ot-training/sessionStatus :cyber-drill-ot-training/startedTimestamp :cyber-drill-ot-training/completedTimestamp :cyber-drill-ot-training/totalScore :cyber-drill-ot-training/devicePlatform])
+    (:invariant "ComplianceAssessment.sourceSession.sessionStatus == 'completed'")
+    (:meaning "Requires that a ComplianceAssessment can only be created for a TraineeSession that has reached completed status."))
 
   (class :cyber-drill-ot-training/ComplianceAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:cyber-drill-ot-training/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cyber-drill-ot-training/entityId)
-    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/assessmentId :cyber-drill-ot-training/requirementCode :cyber-drill-ot-training/complianceLevel :cyber-drill-ot-training/notes :cyber-drill-ot-training/assessedAt])
+    (:required [:cyber-drill-ot-training/entityId :cyber-drill-ot-training/assessmentDate :cyber-drill-ot-training/overallRating :cyber-drill-ot-training/gapCount :cyber-drill-ot-training/remediationRequired :cyber-drill-ot-training/assessorId :cyber-drill-ot-training/notes])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An evaluation record mapping a trainee's decision at a node against a specific regulatory framework requirement."))
+    (:meaning "An evaluation record mapping a trainee's decision outcomes against regulatory framework requirements."))
 
-  (relation :cyber-drill-ot-training/scenarioContainsNode
+  (relation :cyber-drill-ot-training/scenarioContainsDecisionNode
     (:from :cyber-drill-ot-training/DrillScenario)
     (:to :cyber-drill-ot-training/DecisionNode)
     (:foreign-key :cyber-drill-ot-training/entityId))
 
-  (relation :cyber-drill-ot-training/nodeOffersBranch
+  (relation :cyber-drill-ot-training/decisionNodeOffersBranch
     (:from :cyber-drill-ot-training/DecisionNode)
     (:to :cyber-drill-ot-training/DecisionBranch)
     (:foreign-key :cyber-drill-ot-training/entityId))
 
-  (relation :cyber-drill-ot-training/branchEvaluatedBy
+  (relation :cyber-drill-ot-training/decisionBranchAlignsToFramework
     (:from :cyber-drill-ot-training/DecisionBranch)
     (:to :cyber-drill-ot-training/RegulatoryFramework)
     (:foreign-key :cyber-drill-ot-training/entityId))
 
-  (relation :cyber-drill-ot-training/sessionUsesScenario
+  (relation :cyber-drill-ot-training/traineeSessionExecutesScenario
     (:from :cyber-drill-ot-training/TraineeSession)
     (:to :cyber-drill-ot-training/DrillScenario)
     (:foreign-key :cyber-drill-ot-training/entityId))
 
-  (relation :cyber-drill-ot-training/sessionProducesAssessment
+  (relation :cyber-drill-ot-training/traineeSessionProducesAssessment
     (:from :cyber-drill-ot-training/TraineeSession)
     (:to :cyber-drill-ot-training/ComplianceAssessment)
     (:foreign-key :cyber-drill-ot-training/entityId))
+
+  (cross-relation :cyber-drill-ot-training/cyberDrillOtTrainingToRepositoryAnchor
+    (:from :cyber-drill-ot-training/DrillScenario)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :cyber-drill-ot-training/repositoryAnchorId))
+
+  (cross-relation :cyber-drill-ot-training/cyberDrillOtTrainingToCanonicalParent
+    (:from :cyber-drill-ot-training/DrillScenario)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :cyber-drill-ot-training/canonicalTargetId))
 
   (action :cyber-drill-ot-training/create-drill-scenario
     (:target :cyber-drill-ot-training/DrillScenario)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Author a new OT incident-response training scenario with branching nodes and terminal outcomes."))
-
-  (action :cyber-drill-ot-training/score-decision-branch
-    (:target :cyber-drill-ot-training/DecisionBranch)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Evaluate a decision branch against a regulatory framework and assign a quality score."))
+    (:meaning "Author a new OT cyber-incident drill scenario with initial metadata and node structure."))
 
   (action :cyber-drill-ot-training/start-trainee-session
     (:target :cyber-drill-ot-training/TraineeSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a new training session for a trainee on a selected drill scenario."))
+    (:meaning "Initiate a new training session for a trainee against a selected drill scenario."))
 
-  (action :cyber-drill-ot-training/record-compliance-assessment
-    (:target :cyber-drill-ot-training/ComplianceAssessment)
+  (action :cyber-drill-ot-training/score-decision-branch
+    (:target :cyber-drill-ot-training/DecisionBranch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a compliance evaluation of a trainee's decision against a specific regulatory requirement."))
+    (:meaning "Record the trainee's choice and compute the regulatory-aligned score for a selected branch."))
 
   (action :cyber-drill-ot-training/complete-trainee-session
     (:target :cyber-drill-ot-training/TraineeSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalize a training session, computing the aggregate score and marking completion."))
+    (:meaning "Finalize a training session, computing aggregate scores and determining terminal outcome."))
+
+  (action :cyber-drill-ot-training/record-compliance-assessment
+    (:target :cyber-drill-ot-training/ComplianceAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a formal compliance assessment mapping session outcomes against regulatory requirements."))
 
 )

@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DecisionNode } from './DecisionNode.js';
 import type { TraineeSession } from './TraineeSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +20,49 @@ import type {
 
 export namespace DrillScenario {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'difficultyLevel'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'facilityType'
     | 'governanceStatus'
+    | 'incidentType'
     | 'nodeCount'
-    | 'scenarioId'
-    | 'terminalCount'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scenarioName'
+    | 'terminalOutcomeCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly nodes: DecisionNode.ObjectSet;
-    readonly sessions: $SingleLinkAccessor<TraineeSession>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly decisionNodes: DecisionNode.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceSession: $SingleLinkAccessor<TraineeSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DifficultyLevel'
+     */
+    readonly difficultyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +96,39 @@ export namespace DrillScenario {
     /**
      *   property status: active
      *
+     *   display name: 'IncidentType'
+     */
+    readonly incidentType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeCount'
      */
     readonly nodeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scenarioId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerminalCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly terminalCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'ScenarioName'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly scenarioName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TerminalOutcomeCount'
+     */
+    readonly terminalOutcomeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface DrillScenario extends $ObjectTypeDefinition {
     strictProps: DrillScenario.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DrillScenario';
-    description: 'A complete OT incident-response training scenario containing a decision tree of branching nodes and terminal outcomes.';
+    description: 'A complete OT cyber-incident training scenario containing decision nodes, regulatory mappings, and terminal outcomes.';
     displayName: 'Drill Scenario';
     icon: {
       type: 'blueprint';
@@ -148,14 +180,16 @@ export interface DrillScenario extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      nodes: $ObjectMetadata.Link<DecisionNode, true>;
-      sessions: $ObjectMetadata.Link<TraineeSession, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      decisionNodes: $ObjectMetadata.Link<DecisionNode, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceSession: $ObjectMetadata.Link<TraineeSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +198,21 @@ export interface DrillScenario extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DifficultyLevel'
+       */
+      difficultyLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +246,39 @@ export interface DrillScenario extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IncidentType'
+       */
+      incidentType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeCount'
        */
       nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioId'
+       *   display name: 'OntologyVerificationState'
        */
-      scenarioId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerminalCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      terminalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'ScenarioName'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      scenarioName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TerminalOutcomeCount'
+       */
+      terminalOutcomeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

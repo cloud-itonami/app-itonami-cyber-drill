@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cyber-drill
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.cyberdrillottraining.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cyber-drill")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3245)
+    (:md/sha256 "6f1bb4b78c289b8c03f8f8c77e845a62a1ae2964f0219748f279d00901878b9f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5793)
+    (:md/sha256 "d741d5b0c3b5ed43488ecfd210fe0c2daa3f232ac4b3a829ac54e8871227f0ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-extraction-severed-the-webvr-sdk-link.md")
+    (:md/role :adr)
+    (:md/bytes 5702)
+    (:md/sha256 "82247b4605dcc1112cecd099b23afb73787a45e802a1f522239cce245de2684f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 8655)
+    (:md/sha256 "ad5395898aa837a4b8f0177cf83ae65d37667ae933a0b6d508edc631e12680eb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "worker/README.md")
+    (:md/role :readme)
+    (:md/bytes 3418)
+    (:md/sha256 "9ea3bcf3ddf58868edd8b715edc695a5c26ec7fa21f51e30e5d55f120689a335"))
+
+)
